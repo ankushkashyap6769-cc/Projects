@@ -2,7 +2,7 @@
 
 A static website hosted with Apache2 on an Ubuntu EC2 instance.
 
-![Live website](screenShots/04-Website-Live-Running.png)
+![Live website](ScreenShots/04-Website-Live-Running.png)
 
 ## Objective
 Learn to launch, secure and manage a cloud server, and deploy a website to it manually.
@@ -60,7 +60,7 @@ S3 with CloudFront is usually simpler for a static site. I used EC2 to practise 
 |---|---|
 | ![Instance](ScreenShots/01-Instance-Running.png) | ![Rules](ScreenShots/02-Security-Groups.png) |
 
-![Apache status](ScreenShots/03-apache-active.png)
+![Apache status](ScreenShots/03-Apache-Web-Server-Running.png)
 
 ## Troubleshooting
 | Problem | Likely cause | Fix |
