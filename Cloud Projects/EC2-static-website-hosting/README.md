@@ -39,7 +39,7 @@ flowchart LR
    chmod 400 /path/to/key.pem
    ssh -i /path/to/key.pem ubuntu@<public-ip>
    ```
-5. Install Apache2 on the server by running the commands in [`scripts/setup.sh`](scripts/setup.sh).
+5. Install Apache2 on the server by running the commands in [`Scripts/Setup.sh`](scripts/setup.sh).
 6. From this project folder on your computer, deploy the site:
    ```bash
    scp -i /path/to/key.pem -r website ubuntu@<public-ip>:~/
