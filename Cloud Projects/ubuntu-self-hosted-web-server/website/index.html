@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX // MACH — Supersonic Fighter Aircraft Compendium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle atmospheric grid overlay -->
+  <div class="bg-telemetry-grid" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="APEX MACH Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15.5 11.5L22 15L14 16.5L12 22L10 16.5L2 15L8.5 11.5L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">APEX <span class="brand-slash">//</span> MACH</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#fleet">Fleet</a>
+        <a href="#compare">Compare</a>
+        <a href="#generations">Generations</a>
+        <a href="#aerodynamics">Mach Physics</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="unit-toggle" role="group" aria-label="Measurement units">
+          <button type="button" class="unit-btn active" data-unit="imperial">IMP</button>
+          <button type="button" class="unit-btn" data-unit="metric">MET</button>
+        </div>
+        <a href="#compare" class="compare-pill" id="headerComparePill">
+          <span>Compare</span>
+          <span class="compare-count" id="compareCount">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-media">
+        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-jet-stage" aria-hidden="true">
+          <svg class="hero-jet-svg" viewBox="0 0 900 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroJetBody" x1="160" y1="120" x2="740" y2="280" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#334155"/>
+                <stop offset="48%" stop-color="#1E293B"/>
+                <stop offset="100%" stop-color="#0F172A"/>
+              </linearGradient>
+              <linearGradient id="heroWingEdge" x1="200" y1="80" x2="700" y2="340" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.7"/>
+                <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.65"/>
+              </linearGradient>
+              <linearGradient id="heroAfterburner" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#FDE68A"/>
+                <stop offset="18%" stop-color="#F59E0B"/>
+                <stop offset="55%" stop-color="#FF5500" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#FF5500" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="heroShock" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Subtle supersonic Mach lines -->
+            <path d="M 730 198 L 120 20" stroke="url(#heroShock)" stroke-width="1.5" stroke-dasharray="8 8"/>
+            <path d="M 730 198 L 160 398" stroke="url(#heroShock)" stroke-width="1.5" stroke-dasharray="8 8"/>
+
+            <!-- Twin afterburner plumes -->
+            <g transform="translate(-8, 0) rotate(-14 490 210)">
+              <polygon points="285,204 75,192 285,222" fill="url(#heroAfterburner)" opacity="0.9"/>
+              <polygon points="285,228 95,244 285,244" fill="url(#heroAfterburner)" opacity="0.75"/>
+              <!-- Mach shock diamonds -->
+              <polygon points="265,213 245,207 228,213 245,219" fill="#E0F2FE" opacity="0.9"/>
+              <polygon points="222,213 204,208 188,213 204,218" fill="#BAE6FD" opacity="0.75"/>
+              <polygon points="182,213 166,209 152,213 166,217" fill="#FDE68A" opacity="0.6"/>
+              <polygon points="265,236 246,231 230,236 246,241" fill="#E0F2FE" opacity="0.8"/>
+              <polygon points="224,236 207,232 192,236 207,240" fill="#BAE6FD" opacity="0.65"/>
+
+              <!-- Swept Stealth Airframe (climbing right & slightly banked) -->
+              <!-- Far Wing -->
+              <path d="M 415 205 L 330 112 L 382 110 L 505 186 Z" fill="#172030" stroke="url(#heroWingEdge)" stroke-width="1.2"/>
+              <!-- Near Main Wing -->
+              <path d="M 425 236 L 315 344 L 376 346 L 520 245 Z" fill="url(#heroJetBody)" stroke="url(#heroWingEdge)" stroke-width="1.4"/>
+              <!-- Horizontal Stabilizers -->
+              <path d="M 320 210 L 268 175 L 296 172 L 352 206 Z" fill="#172030" stroke="#64748B" stroke-width="1"/>
+              <path d="M 322 238 L 262 278 L 294 282 L 356 244 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="1.1"/>
+              <!-- Twin Canted Vertical Tails -->
+              <path d="M 358 206 L 306 135 L 338 138 L 392 205 Z" fill="#233044" stroke="#94A3B8" stroke-width="1.1"/>
+              <path d="M 360 226 L 314 152 L 346 156 L 398 225 Z" fill="#2B3A52" stroke="#CBD5E1" stroke-width="1.2"/>
+              <!-- Blended Fuselage & Nose Chine -->
+              <path d="M 282 204 L 410 198 L 535 198 L 675 214 L 742 222 L 675 236 L 535 248 L 410 244 L 282 242 Z"
+                fill="url(#heroJetBody)" stroke="url(#heroWingEdge)" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- Cockpit Canopy -->
+              <path d="M 548 202 Q 608 179 658 209 Q 608 219 548 202 Z" fill="#38BDF8" fill-opacity="0.38" stroke="#BAE6FD" stroke-width="1.2"/>
+              <path d="M 562 200 Q 605 186 642 206" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1.5" fill="none"/>
+              <!-- Wingtip condensation streaks -->
+              <path d="M 315 344 L 40 344" stroke="rgba(226, 232, 240, 0.35)" stroke-width="1.6"/>
+              <path d="M 330 112 L 65 112" stroke="rgba(226, 232, 240, 0.25)" stroke-width="1.2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hud-corners" aria-hidden="true">
+        <span class="hud-corner tl">ALT 42,000 FT // HDG 284°</span>
+        <span class="hud-corner tr">REC // SUPERSONIC ARCHIVE</span>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="status-dot"></span>
+          <span>SUPERSONIC AEROSPACE COMPENDIUM</span>
+        </div>
+        <h1 class="hero-title">Built to Outrun<br />the Horizon.</h1>
+        <p class="hero-subtitle">
+          Explore the engineering, stealth architecture, and flight envelopes of the world's most formidable combat aircraft—from swing-wing Cold War interceptors to fifth-generation sensor-fused dominance platforms.
+        </p>
+        <div class="hero-actions">
+          <a href="#fleet" class="btn btn-primary">
+            <span>Explore the Fleet</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#aerodynamics" class="btn btn-ghost">Launch Mach Simulator</a>
+        </div>
+      </div>
+
+      <div class="hero-telemetry">
+        <div class="container telemetry-grid">
+          <div class="telemetry-item">
+            <span class="telemetry-label">PEAK REGIME</span>
+            <span class="telemetry-value">MACH 2.38</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">SUPERCRUISE</span>
+            <span class="telemetry-value">MACH 1.82 DRY</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">OPERATIONAL CEILING</span>
+            <span class="telemetry-value" data-imperial="65,000 FT+" data-metric="19,800 M+">65,000 FT+</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">LOAD FACTOR</span>
+            <span class="telemetry-value">+9.0 / -3.0 G</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet Hangar Section -->
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">01 // ACTIVE &amp; ICONIC AIRFRAMES</p>
+            <h2 class="section-title">The Fighter Fleet</h2>
+          </div>
+          <p class="section-desc">
+            Select any airframe to inspect its tactical dossier, propulsion metrics, and weapons architecture—or stage aircraft side by side in the comparator.
+          </p>
+        </div>
+
+        <!-- Filters & Sort Bar -->
+        <div class="fleet-toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filter by generation">
+            <button type="button" class="filter-chip active" data-filter="all">All Airframes</button>
+            <button type="button" class="filter-chip" data-filter="5th">5th Gen Stealth</button>
+            <button type="button" class="filter-chip" data-filter="4.5th">4.5th Gen</button>
+            <button type="button" class="filter-chip" data-filter="4th">4th Gen Legend</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search-box" aria-label="Search fighter jets">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 11L14.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="fleetSearch" placeholder="Search aircraft, role, nation..." />
+            </label>
+
+            <label class="sort-box">
+              <span class="sort-label">SORT</span>
+              <select id="fleetSort" aria-label="Sort aircraft">
+                <option value="speed">Max Speed</option>
+                <option value="ceiling">Service Ceiling</option>
+                <option value="range">Combat Radius</option>
+                <option value="thrust">Thrust-to-Weight</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="fleet-grid" id="fleetGrid"></div>
+        <p class="empty-state hidden" id="fleetEmpty">No airframes match your current filter. Try clearing the search query.</p>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparator Section -->
+    <section class="section section-alt" id="compare">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02 // FLIGHT ENVELOPE ANALYTICS</p>
+            <h2 class="section-title">Tactical Comparator</h2>
+          </div>
+          <p class="section-desc">
+            Benchmark two airframes directly across kinematics, stealth signature, climb rate, and combat persistence.
+          </p>
+        </div>
+
+        <div class="compare-shell">
+          <div class="compare-selectors">
+            <div class="compare-slot slot-a">
+              <span class="slot-badge">AIRFRAME ALPHA</span>
+              <select id="compareSelectA" aria-label="Select first aircraft to compare"></select>
+            </div>
+            <div class="compare-vs" aria-hidden="true">VS</div>
+            <div class="compare-slot slot-b">
+              <span class="slot-badge">AIRFRAME BRAVO</span>
+              <select id="compareSelectB" aria-label="Select second aircraft to compare"></select>
+            </div>
+          </div>
+
+          <div class="compare-workspace">
+            <!-- Radar Chart -->
+            <div class="compare-radar-card">
+              <div class="card-subhead">
+                <span>MULTI-AXIS CAPABILITY ENVELOPE</span>
+                <div class="radar-legend">
+                  <span class="legend-item"><i class="dot dot-a"></i><span id="legendNameA">F-22 Raptor</span></span>
+                  <span class="legend-item"><i class="dot dot-b"></i><span id="legendNameB">Dassault Rafale</span></span>
+                </div>
+              </div>
+              <div class="radar-wrap">
+                <svg id="radarChart" viewBox="0 0 380 340" role="img" aria-label="Radar comparison chart"></svg>
+              </div>
+            </div>
+
+            <!-- Metrics Comparison Bars -->
+            <div class="compare-bars-card" id="compareMetrics"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fighter Generations Timeline -->
+    <section class="section" id="generations">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 // EVOLUTION OF AIR SUPERIORITY</p>
+            <h2 class="section-title">Six Generations of Combat Flight</h2>
+          </div>
+          <p class="section-desc">
+            Trace how propulsion, aerodynamics, and sensor fusion transformed dogfighting from visual-range gunnery to network-centric stealth.
+          </p>
+        </div>
+
+        <div class="gen-timeline">
+          <div class="gen-tabs" id="genTabs" role="tablist" aria-label="Fighter jet generations"></div>
+          <div class="gen-panel" id="genPanel" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mach Physics Simulator -->
+    <section class="section section-alt" id="aerodynamics">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">04 // SUPERSONIC AERODYNAMICS</p>
+            <h2 class="section-title">Mach Regime &amp; Shockwave Explorer</h2>
+          </div>
+          <p class="section-desc">
+            Adjust flight Mach number to observe how shock cones tighten, stagnation temperatures climb, and turbofans transition from dry supercruise to full afterburner.
+          </p>
+        </div>
+
+        <div class="sim-shell">
+          <div class="sim-visual-panel">
+            <div class="sim-hud-top">
+              <span class="sim-regime-badge" id="simRegimeBadge">TRANSONIC // VAPOR CONE</span>
+              <span class="sim-mach-readout" id="simMachReadout">M 1.02</span>
+            </div>
+
+            <svg id="machVisualizer" viewBox="0 0 760 320" class="sim-svg" role="img" aria-label="Interactive supersonic shockwave diagram">
+              <defs>
+                <linearGradient id="plumeGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95"/>
+                  <stop offset="35%" stop-color="#F59E0B" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#FF5500" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="shockGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
+                </linearGradient>
+                <radialGradient id="vaporGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.32"/>
+                  <stop offset="65%" stop-color="#94A3B8" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#94A3B8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Background airflow lines -->
+              <g id="airflowLines" stroke="rgba(148, 163, 184, 0.14)" stroke-width="1" stroke-dasharray="6 8"></g>
+
+              <!-- Vapor cone (visible around Mach 0.95 - 1.12) -->
+              <path id="vaporCone" d="M 320 160 Q 375 80 415 55 L 430 160 L 415 265 Q 375 240 320 160 Z" fill="url(#vaporGrad)" opacity="0" />
+
+              <!-- Oblique shock cone -->
+              <g id="shockConeGroup" opacity="0">
+                <line id="shockTop" x1="190" y1="160" x2="660" y2="30" stroke="url(#shockGrad)" stroke-width="2" />
+                <line id="shockBot" x1="190" y1="160" x2="660" y2="290" stroke="url(#shockGrad)" stroke-width="2" />
+                <line id="tailTop" x1="450" y1="160" x2="710" y2="65" stroke="rgba(245, 158, 11, 0.35)" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line id="tailBot" x1="450" y1="160" x2="710" y2="255" stroke="rgba(245, 158, 11, 0.35)" stroke-width="1.2" stroke-dasharray="4 4" />
+              </g>
+
+              <!-- Afterburner plume & shock diamonds -->
+              <g id="afterburnerPlume" opacity="0.4">
+                <polygon id="plumeOuter" points="462,150 610,160 462,170" fill="url(#plumeGrad)" />
+                <g id="shockDiamonds"></g>
+              </g>
+
+              <!-- Sleek Delta/Stealth Jet Silhouette (pointing left into airflow) -->
+              <g id="jetSilhouette" transform="translate(0, 0)">
+                <!-- Wings & Fuselage -->
+                <path d="M 190 160 L 255 147 L 310 144 L 395 88 L 432 88 L 418 143 L 456 146 L 464 152 L 464 168 L 456 174 L 418 177 L 432 232 L 395 232 L 310 176 L 255 173 Z"
+                  fill="#1E293B" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/>
+                <!-- Center Spine & Intake Chines -->
+                <path d="M 225 160 L 458 160" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1" />
+                <!-- Canopy -->
+                <path d="M 255 156 Q 282 149 308 156 Q 282 162 255 156 Z" fill="#38BDF8" fill-opacity="0.55" stroke="#BAE6FD" stroke-width="0.9"/>
+                <!-- Tailfins -->
+                <path d="M 412 148 L 448 134 L 455 149 Z" fill="#334155" stroke="#94A3B8" stroke-width="1"/>
+                <path d="M 412 172 L 448 186 L 455 171 Z" fill="#334155" stroke="#94A3B8" stroke-width="1"/>
+                <!-- Nozzle -->
+                <rect x="457" y="151" width="9" height="18" rx="1.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"/>
+                <!-- Nose Thermal Glow -->
+                <circle id="noseHeat" cx="194" cy="160" r="8" fill="#F59E0B" opacity="0" />
+              </g>
+            </svg>
+
+            <div class="sim-controls">
+              <div class="slider-row">
+                <label for="machSlider" class="slider-label">THROTTLE // MACH NUMBER</label>
+                <input type="range" id="machSlider" min="0.40" max="2.40" step="0.02" value="1.02" />
+              </div>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-mach="0.65">Subsonic Cruise (0.65)</button>
+                <button type="button" class="preset-btn active" data-mach="1.02">Transonic Cone (1.02)</button>
+                <button type="button" class="preset-btn" data-mach="1.65">Dry Supercruise (1.65)</button>
+                <button type="button" class="preset-btn" data-mach="2.25">Max Intercept (2.25)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-telemetry-panel">
+            <div class="sim-stat">
+              <span class="sim-stat-label">TRUE AIRSPEED (36,000 FT)</span>
+              <span class="sim-stat-value" id="simTas">602 KT</span>
+            </div>
+            <div class="sim-stat">
+              <span class="sim-stat-label">MACH CONE HALF-ANGLE (μ)</span>
+              <span class="sim-stat-value" id="simConeAngle">78.6°</span>
+            </div>
+            <div class="sim-stat">
+              <span class="sim-stat-label">LEADING-EDGE SKIN TEMP</span>
+              <span class="sim-stat-value" id="simTemp">-11°C</span>
+            </div>
+            <div class="sim-stat">
+              <span class="sim-stat-label">PROPULSION STATE</span>
+              <span class="sim-stat-value" id="simPropulsion">MILITARY POWER</span>
+            </div>
+            <div class="sim-notes" id="simNotes">
+              Near Mach 1.0, local airflow accelerates past the speed of sound across the upper wing, creating a sharp pressure drop that condenses ambient moisture into a visible Prandtl-Glauert vapor cone.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">APEX <span class="brand-slash">//</span> MACH</span>
+        <p>Editorial aerospace reference &amp; flight envelope explorer.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#fleet">Fleet</a>
+        <a href="#compare">Comparator</a>
+        <a href="#generations">Generations</a>
+        <a href="#aerodynamics">Mach Physics</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tactical Dossier Modal -->
+  <div class="dossier-backdrop hidden" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+    <div class="dossier-dialog">
+      <button type="button" class="dossier-close" id="dossierClose" aria-label="Close dossier">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="dossier-content" id="dossierContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
